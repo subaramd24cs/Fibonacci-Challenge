@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fibonacci Challenge</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-screen="dashboard" aria-label="Go to dashboard">
+        <span class="brand-mark">F</span><span>Fibonacci Challenge</span>
+      </button>
+      <div class="top-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">🌙</button>
+        <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="dashboardScreen" class="screen active">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">Daily brain workout</span>
+            <h1>Find the missing number</h1>
+            <p>Discover the pattern, complete the Fibonacci sequence, and build your winning streak.</p>
+            <div class="hero-actions">
+              <button id="playBtn" class="btn primary">Play Now <span>→</span></button>
+              <button id="howBtn" class="btn secondary">How to Play</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="math-card"><span>1</span><span>1</span><span>2</span><b>?</b></div>
+            <div class="spark s1">✦</div><div class="spark s2">✦</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article><span class="stat-icon pink">★</span><div><small>Total score</small><strong id="totalScore">0</strong></div></article>
+          <article><span class="stat-icon lavender">♛</span><div><small>Best score</small><strong id="bestScore">0</strong></div></article>
+          <article><span class="stat-icon peach">▶</span><div><small>Games played</small><strong id="gamesPlayed">0</strong></div></article>
+          <article><span class="stat-icon green">↑</span><div><small>Current level</small><strong id="currentLevel">Beginner</strong></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel daily-panel">
+            <div class="panel-head"><div><small>Today’s special</small><h2>Daily Challenge</h2></div><span class="streak-chip">🔥 <b id="dailyStreak">0</b> day streak</span></div>
+            <div class="daily-body">
+              <div class="date-badge" id="dailyDate">DEC 25</div>
+              <div><h3>Complete today’s sequence</h3><p>Earn double points and keep your streak alive.</p></div>
+              <button id="dailyBtn" class="btn primary">Start Challenge</button>
+            </div>
+          </section>
+          <section class="panel levels-panel">
+            <div class="panel-head"><h2>Levels</h2></div>
+            <div id="levelList" class="level-list"></div>
+          </section>
+        </div>
+        <section class="panel achievements-panel">
+          <div class="panel-head"><h2>Achievements</h2></div>
+          <div id="achievementList" class="achievement-list"></div>
+        </section>
+        <section class="panel history-panel">
+          <div class="panel-head"><h2>Recent games</h2><button id="clearHistory" class="text-btn">Clear history</button></div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </section>
+
+      <section id="levelSelectionScreen" class="screen">
+        <div class="level-selection">
+          <button id="levelBackDashboard" class="back-btn">← Dashboard</button>
+          <div class="selection-heading">
+            <span class="eyebrow">Choose your challenge</span>
+            <h1>Select a Level</h1>
+            <p>Each level contains exactly 8 rounds.</p>
+          </div>
+          <div class="level-cards">
+            <button class="level-card easy-card" data-start-level="0">
+              <span class="level-card-icon">🌱</span>
+              <small>LEVEL 1</small>
+              <h2>Easy</h2>
+              <p>Simple sequences with small numbers.</p>
+              <strong>+10 points / correct</strong>
+              <span class="card-cta">Play Easy →</span>
+            </button>
+            <button class="level-card hard-card" data-start-level="1">
+              <span class="level-card-icon">🔥</span>
+              <small>LEVEL 2</small>
+              <h2>Hard</h2>
+              <p>Longer sequences with larger numbers.</p>
+              <strong>+20 points / correct</strong>
+              <span class="card-cta">Play Hard →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <div class="game-layout">
+          <aside class="game-sidebar">
+            <button id="backDashboard" class="back-btn">← Dashboard</button>
+            <div class="level-badge" id="gameLevelBadge">Beginner</div>
+            <div class="side-stat"><span>Score</span><strong id="gameScore">0</strong></div>
+            <div class="side-stat"><span>Streak</span><strong id="gameStreak">0 🔥</strong></div>
+            <div class="side-stat"><span>Accuracy</span><strong id="gameAccuracy">0%</strong></div>
+            <div class="game-controls">
+              <button id="pauseBtn" class="control-btn">Ⅱ Pause</button>
+              <button id="restartBtn" class="control-btn">↻ Restart</button>
+            </div>
+          </aside>
+          <section class="game-card">
+            <div class="game-progress-head"><span id="questionCount">Question 1 of 10</span><span id="timerText">30s</span></div>
+            <div class="progress"><div id="progressBar"></div></div>
+            <div class="timer-track"><div id="timerBar"></div></div>
+            <h2>What number is missing?</h2>
+            <p class="sequence-label">Complete the Fibonacci pattern</p>
+            <div id="sequence" class="sequence"></div>
+            <div id="options" class="options"></div>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+            <button id="nextBtn" class="btn primary next-btn" hidden disabled>Next Question →</button>
+          </section>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen">
+        <div class="result-card">
+          <div id="confetti" class="confetti" aria-hidden="true"></div>
+          <div class="result-icon" id="resultIcon">★</div>
+          <h1 id="resultTitle">Challenge Complete!</h1>
+          <p id="resultMessage">Great work!</p>
+          <div class="result-score"><small>Final score</small><strong id="finalScore">0</strong></div>
+          <div class="result-stats">
+            <div><strong id="correctCount">0</strong><small>Correct</small></div>
+            <div><strong id="wrongCount">0</strong><small>Wrong</small></div>
+            <div><strong id="accuracy">0%</strong><small>Accuracy</small></div>
+            <div><strong id="timeTaken">0s</strong><small>Time</small></div>
+          </div>
+          <div class="result-actions">
+            <button id="playAgainBtn" class="btn primary">Play Again</button>
+            <button id="dashboardBtn" class="btn secondary">Level Selection</button>
+            <button id="nextLevelBtn" class="btn secondary" hidden>Next Level</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="howModal">
+    <button class="modal-close" data-close="howModal">×</button>
+    <h2>How to Play</h2>
+    <p>Each puzzle contains a Fibonacci sequence with one missing number. In a Fibonacci sequence, each number is the sum of the two before it.</p>
+    <div class="example"><span>1</span><span>1</span><span>2</span><span>3</span><b>?</b></div>
+    <p>Example: 1 + 1 = 2, 1 + 2 = 3, so 2 + 3 = 5.</p>
+    <button class="btn primary" data-close="howModal">Got it!</button>
+  </dialog>
+
+  <dialog id="settingsModal">
+    <button class="modal-close" data-close="settingsModal">×</button>
+    <h2>Settings</h2>
+    <label class="toggle-row"><span>Sound effects</span><input id="soundToggle" type="checkbox"></label>
+    <label class="toggle-row"><span>Background music</span><input id="musicToggle" type="checkbox"></label>
+    <label class="toggle-row"><span>Countdown timer</span><input id="timerToggle" type="checkbox" checked></label>
+    <button id="saveSettings" class="btn primary" data-close="settingsModal">Save</button>
+  </dialog>
+
+  <div id="pauseOverlay" class="pause-overlay" hidden>
+    <div><h2>Game Paused</h2><p>Take a breath. Your timer is stopped.</p><button id="resumeBtn" class="btn primary">Resume</button></div>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
